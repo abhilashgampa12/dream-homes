@@ -12,7 +12,7 @@ function App() {
   // Fetch all properties
   const fetchProperties = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/properties");
+      const res = await axios.get("http://backend-pu5m.onrender.com/properties");
       setProperties(res.data);
     } catch (err) {
       console.log(err);
@@ -28,7 +28,7 @@ function App() {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:5000/properties", {
+      await axios.post("http://backend-pu5m.onrender.com/properties", {
         title,
         price,
         location,
@@ -47,7 +47,7 @@ function App() {
   // Delete property
   const deleteProperty = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/properties/${id}`);
+      await axios.delete(`http://backend-pu5m.onrender.com/properties/${id}`);
       fetchProperties();
     } catch (err) {
       console.log(err);
